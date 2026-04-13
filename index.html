@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pahal Sharma | Digital Solutions Specialist</title>
+  <meta name="description" content="Pahal Sharma - Web Developer, Designer, and Digital Solutions Specialist" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#060816;
+      --bg2:#0c1023;
+      --panel:rgba(255,255,255,.07);
+      --panel-2:rgba(255,255,255,.04);
+      --stroke:rgba(255,255,255,.11);
+      --text:#eef2ff;
+      --muted:#a9b3cf;
+      --accent:#8b5cf6;
+      --accent2:#22d3ee;
+      --accent3:#f472b6;
+      --success:#34d399;
+      --shadow:0 25px 70px rgba(0,0,0,.35);
+      --radius:28px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(139,92,246,.18), transparent 24%),
+        radial-gradient(circle at 85% 20%, rgba(34,211,238,.14), transparent 24%),
+        radial-gradient(circle at 50% 82%, rgba(244,114,182,.10), transparent 24%),
+        linear-gradient(180deg,#040612 0%,#070b18 38%,#060816 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), transparent 78%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .orb{
+      position:fixed;
+      width:420px;
+      height:420px;
+      border-radius:50%;
+      filter:blur(95px);
+      opacity:.22;
+      pointer-events:none;
+      z-index:0;
+      animation:float 14s ease-in-out infinite;
+    }
+    .orb.a{left:-120px;top:-80px;background:var(--accent)}
+    .orb.b{right:-140px;top:160px;background:var(--accent2);animation-delay:-4s}
+    .orb.c{left:38%;bottom:-160px;background:var(--accent3);animation-delay:-8s}
+
+    @keyframes float{
+      0%,100%{transform:translate(0,0) scale(1)}
+      50%{transform:translate(18px,24px) scale(1.06)}
+    }
+
+    .container{width:min(var(--max),calc(100% - 32px));margin:auto;position:relative;z-index:1}
+
+    nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(6,8,22,.58);
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .nav-inner{
+      width:min(var(--max),calc(100% - 32px));margin:auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 0;
+    }
+    .brand{
+      font-family:'Syne',sans-serif;
+      font-size:1.15rem;
+      letter-spacing:.4px;
+    }
+    .brand span{
+      background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .nav-links{display:flex;gap:18px;flex-wrap:wrap}
+    .nav-links a{
+      color:var(--muted);text-decoration:none;font-size:.95rem;transition:.25s ease;
+    }
+    .nav-links a:hover{color:#fff;transform:translateY(-2px)}
+
+    .hero{
+      min-height:100vh;
+      display:flex;align-items:center;
+      padding:72px 0 40px;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 16px;border-radius:999px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.05);
+      color:#dce6ff;font-size:.92rem;
+      margin-bottom:18px;
+      opacity:0;transform:translateY(26px);animation:rise .8s ease .05s forwards;
+    }
+    .pulse{
+      width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent3));
+      box-shadow:0 0 20px rgba(34,211,238,.8);
+    }
+    h1{
+      font-family:'Syne',sans-serif;
+      font-size:clamp(3rem,7vw,6rem);
+      line-height:.94;letter-spacing:-2px;
+      margin-bottom:18px;
+      opacity:0;transform:translateY(26px);animation:rise .8s ease .18s forwards;
+    }
+    .grad{
+      background:linear-gradient(90deg,#fff 0%,#d8b4fe 30%,#67e8f9 62%,#f9a8d4 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hero-copy p{
+      max-width:720px;
+      color:var(--muted);
+      line-height:1.85;font-size:1.05rem;
+      opacity:0;transform:translateY(26px);animation:rise .8s ease .32s forwards;
+    }
+    .hero-actions{
+      display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;
+      opacity:0;transform:translateY(26px);animation:rise .8s ease .46s forwards;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-width:170px;padding:15px 22px;border-radius:16px;
+      text-decoration:none;font-weight:800;transition:.3s ease;border:1px solid transparent;
+    }
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 14px 40px rgba(139,92,246,.28)}
+    .btn.primary:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(139,92,246,.36)}
+    .btn.ghost{background:rgba(255,255,255,.04);border-color:var(--stroke);color:#fff}
+    .btn.ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.07)}
+
+    .hero-panel{
+      position:relative;
+      border-radius:32px;
+      padding:24px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid var(--stroke);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      opacity:0;transform:translateY(28px);animation:rise .8s ease .35s forwards;
+    }
+    .hero-panel::before{
+      content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+      background:linear-gradient(135deg, rgba(139,92,246,.9), rgba(34,211,238,.55), rgba(244,114,182,.75));
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+    }
+    .showcase-top{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;
+    }
+    .mini-card{
+      position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(255,255,255,.08);
+      background:#0b1123;min-height:220px;
+    }
+    .mini-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease, filter .4s ease}
+    .mini-card:hover img{transform:scale(1.06);filter:brightness(.92)}
+    .mini-overlay{
+      position:absolute;left:0;right:0;bottom:0;padding:18px;
+      background:linear-gradient(to top, rgba(5,8,22,.95), rgba(5,8,22,.15), transparent);
+    }
+    .mini-overlay h3{font-size:1rem;margin-bottom:6px}
+    .mini-overlay p{color:#c1cae6;font-size:.88rem;line-height:1.55}
+    .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .badge{padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);font-size:.8rem;color:#edf3ff}
+
+    .stats{
+      margin-top:28px;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    }
+    .stat{
+      padding:24px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);box-shadow:var(--shadow)
+    }
+    .stat h3{
+      font-size:2rem;margin-bottom:7px;
+      background:linear-gradient(90deg,var(--accent2),#fff);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .stat p{color:var(--muted);line-height:1.6;font-size:.95rem}
+
+    section{padding:92px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+    .section-head h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1}
+    .section-head p{max-width:680px;color:var(--muted);line-height:1.8}
+
+    .grid-3,.grid-4,.projects-grid,.proof-grid{display:grid;gap:20px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .projects-grid{grid-template-columns:repeat(2,1fr)}
+    .proof-grid{grid-template-columns:1.15fr .85fr}
+
+    .card{
+      position:relative;overflow:hidden;
+      padding:24px;border-radius:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--stroke);box-shadow:var(--shadow);transition:.35s ease;
+    }
+    .card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.16)}
+    .card::after{
+      content:"";position:absolute;right:-55px;bottom:-65px;width:170px;height:170px;border-radius:50%;
+      background:radial-gradient(circle, rgba(139,92,246,.18), transparent 72%);pointer-events:none;
+    }
+    .icon{
+      width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:18px;
+      background:linear-gradient(135deg, rgba(139,92,246,.24), rgba(34,211,238,.18));
+      border:1px solid var(--stroke);font-size:1.3rem;
+    }
+    .card h3{font-size:1.18rem;margin-bottom:12px}
+    .card p{color:var(--muted);line-height:1.75;font-size:.97rem}
+
+    .project-number{display:inline-block;margin-bottom:12px;font-size:.84rem;color:#b5bfdc;letter-spacing:.6px}
+    .tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .tag{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);font-size:.76rem;color:#eef3ff}
+
+    .proof-main{
+      display:grid;gap:20px;
+    }
+    .feature-gallery{
+      position:relative;
+      border-radius:30px;overflow:hidden;min-height:520px;
+      border:1px solid var(--stroke);box-shadow:var(--shadow);
+      background:#0b1020;
+    }
+    .feature-gallery img{
+      width:100%;height:100%;object-fit:cover;display:block;
+    }
+    .feature-gallery video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+    .feature-caption{
+      position:absolute;left:0;right:0;bottom:0;padding:24px;
+      background:linear-gradient(to top, rgba(4,6,18,.96), rgba(4,6,18,.22), transparent);
+    }
+    .feature-caption h3{font-size:1.22rem;margin-bottom:8px}
+    .feature-caption p{color:#c3cbe3;line-height:1.7}
+
+    .stacked-samples{display:grid;gap:20px}
+    .sample-card{
+      position:relative;overflow:hidden;border-radius:28px;min-height:250px;
+      border:1px solid var(--stroke);box-shadow:var(--shadow);background:#0b1020;
+    }
+    .sample-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+    .sample-card:hover img{transform:scale(1.05)}
+    .sample-card .sample-overlay{
+      position:absolute;inset:auto 0 0 0;padding:20px;
+      background:linear-gradient(to top, rgba(5,8,22,.96), rgba(5,8,22,.22), transparent);
+    }
+    .sample-overlay h4{font-size:1.06rem;margin-bottom:6px}
+    .sample-overlay p{color:#c6cfe8;line-height:1.6;font-size:.92rem}
+
+    .quote-box{
+      padding:26px;border-radius:28px;background:linear-gradient(135deg, rgba(139,92,246,.12), rgba(34,211,238,.07));
+      border:1px solid var(--stroke);box-shadow:var(--shadow);
+    }
+    .quote-box p{color:#d9e2fb;line-height:1.85;font-size:1rem}
+    .quote-box strong{display:block;margin-top:12px;color:#fff}
+
+    .contact-box{
+      padding:38px;border-radius:32px;text-align:center;
+      background:linear-gradient(135deg, rgba(139,92,246,.18), rgba(34,211,238,.12)), rgba(255,255,255,.04);
+      border:1px solid var(--stroke);box-shadow:var(--shadow);
+    }
+    .contact-box h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
+    .contact-box p{color:var(--muted);max-width:740px;margin:0 auto 24px;line-height:1.8}
+    .contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+    footer{padding:28px 0 46px;text-align:center;color:#7d89ab;font-size:.95rem}
+
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+    .reveal.active{opacity:1;transform:translateY(0)}
+
+    @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+    @media (max-width: 1080px){
+      .hero-grid,.proof-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .projects-grid,.stats,.showcase-top{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 720px){
+      .nav-links{display:none}
+      .hero{min-height:auto;padding-top:48px}
+      .grid-3,.grid-4,.projects-grid,.stats,.showcase-top{grid-template-columns:1fr}
+      .hero-actions,.contact-links{flex-direction:column}
+      .btn{width:100%}
+      .feature-gallery{min-height:380px}
+      .sample-card{min-height:220px}
+      .contact-box{padding:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand"><span>Pahal Sharma</span></div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#proof">Proof</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> Web Developer • Designer • Digital Solutions Specialist</div>
+          <h1>Designing <span class="grad">premium digital experiences</span> that look strong and work hard.</h1>
+          <p>
+            I’m Pahal Sharma — I build websites, launch brands online, handle deployment, create visual assets, manage digital execution, and turn ideas into polished public-facing experiences for startups, organizations, and business brands.
+          </p>
+          <div class="hero-actions">
+            <a href="#proof" class="btn primary">See My Work</a>
+            <a href="#contact" class="btn ghost">Work With Me</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="showcase-top">
+            <div class="mini-card">
+              <img src="assets/sample-posters.jpg" alt="Poster and campaign design sample">
+              <div class="mini-overlay">
+                <h3>Creative Campaign Work</h3>
+                <p>Poster systems, event creatives, brand visuals, and social media design.</p>
+              </div>
+            </div>
+            <div class="mini-card">
+              <img src="assets/sample-web-ui.jpg" alt="Website and UI design sample">
+              <div class="mini-overlay">
+                <h3>Modern Web UI</h3>
+                <p>Business websites, education UI, product-focused sections, and responsive layouts.</p>
+              </div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="badge">HTML / CSS</span>
+            <span class="badge">Tailwind</span>
+            <span class="badge">Node.js</span>
+            <span class="badge">WordPress</span>
+            <span class="badge">Wix</span>
+            <span class="badge">Supabase</span>
+            <span class="badge">SQL</span>
+            <span class="badge">Netlify</span>
+            <span class="badge">Vercel</span>
+            <span class="badge">Photoshop</span>
+            <span class="badge">After Effects</span>
+            <span class="badge">Canva</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat">
+          <h3 data-target="200">0+</h3>
+          <p>Posters and visual creatives designed for campaigns, events, and branding work.</p>
+        </div>
+        <div class="stat">
+          <h3 data-target="150">0+</h3>
+          <p>Videos edited for promotion, digital engagement, and content presentation.</p>
+        </div>
+        <div class="stat">
+          <h3 data-target="5">0+</h3>
+          <p>Real websites delivered or developed for organizations, startups, and brands.</p>
+        </div>
+        <div class="stat">
+          <h3 data-target="100">0%</h3>
+          <p>End-to-end mindset across design, deployment, hosting, and business setup.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>About Me</h2>
+        <p>
+          I work at the intersection of design, development, branding, hosting, and digital execution. That means I can build the website, shape the visual presentation, set up domains and mail, connect deployment, and make the final output feel complete instead of half-finished.
+        </p>
+      </div>
+
+      <div class="proof-grid">
+        <div class="card reveal">
+          <h3>What makes my work valuable</h3>
+          <p>
+            I don’t approach projects like isolated tasks. I think in full systems — website experience, trust, branding, usability, speed, content presence, launch readiness, and practical business needs. That range lets me produce work that feels stronger than just “a coded page.”
+          </p>
+          <div class="tag-row">
+            <span class="tag">Full-Stack Thinking</span>
+            <span class="tag">Creative Direction</span>
+            <span class="tag">Deployment Ready</span>
+            <span class="tag">Brand Presentation</span>
+            <span class="tag">Client-Facing Work</span>
+            <span class="tag">Teaching Experience</span>
+          </div>
+        </div>
+        <div class="quote-box reveal">
+          <p>
+            “My strength is range: websites, visual design, media production, deployment, domains, payment setup, hosting, social presence, and polished delivery — all in one workflow.”
+          </p>
+          <strong>Pahal Sharma</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Services</h2>
+        <p>
+          For clients who need more than a basic page, I offer end-to-end digital support — from site design and development to deployment and presentation.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="icon">🌐</div>
+          <h3>Website Development</h3>
+          <p>Responsive websites, landing pages, portfolio sites, business websites, and modern frontend experiences with strong visual structure.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">⚙️</div>
+          <h3>Deployment & Setup</h3>
+          <p>Netlify, Vercel, hosting, DNS, domains, cPanel, subdomains, Google Workspace mail setup, and production launch support.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">💳</div>
+          <h3>Business Integrations</h3>
+          <p>Payment integration, forms, database connections, practical site features, and systems that make the website useful in real business conditions.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎨</div>
+          <h3>Brand Design</h3>
+          <p>Posters, certificates, logos, menu design, campaign creatives, and polished visual communication assets that strengthen digital presence.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎬</div>
+          <h3>Content Production</h3>
+          <p>Video editing, image editing, visual content, and media support using Photoshop, After Effects, and Canva for professional output.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">📣</div>
+          <h3>Digital Presence Support</h3>
+          <p>Social media handling, online presentation, coordinated branding, and digital consistency for organizations, startups, and business brands.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Selected Work</h2>
+        <p>
+          A focused mix of organization work, startup websites, ecommerce-style presentation, and practical digital execution.
+        </p>
+      </div>
+      <div class="projects-grid">
+        <div class="card reveal">
+          <span class="project-number">01</span>
+          <h3>ISKCON Kanpur</h3>
+          <p>Worked over months on website-related work, social media management, poster systems, photoshoot support, and edited media for digital presence and event communication.</p>
+          <div class="tag-row">
+            <span class="tag">Website Support</span>
+            <span class="tag">Social Media</span>
+            <span class="tag">Posters</span>
+            <span class="tag">Video Editing</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="project-number">02</span>
+          <h3>ISKCON Food Distribution</h3>
+          <p>Created project-oriented website work and outreach presentation with a clearer information flow, visual direction, and accessible user-facing structure.</p>
+          <div class="tag-row">
+            <span class="tag">Project Website</span>
+            <span class="tag">Outreach</span>
+            <span class="tag">Information Design</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="project-number">03</span>
+          <h3>SoftwarePrism Technology</h3>
+          <p>Developed a startup website focused on service communication, stronger branding, and a more credible online presence for early-stage business growth.</p>
+          <div class="tag-row">
+            <span class="tag">Startup Site</span>
+            <span class="tag">Credibility</span>
+            <span class="tag">Brand Presence</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="project-number">04</span>
+          <h3>DivuCloset</h3>
+          <p>Built an ecommerce-style digital presentation with cleaner browsing flow, visual attention to product feel, and customer-facing brand styling.</p>
+          <div class="tag-row">
+            <span class="tag">Ecommerce Style</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">Product Presentation</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="project-number">05</span>
+          <h3>XtraGrad</h3>
+          <p>Ongoing website work with modern layout direction, education-focused structure, and performance-minded execution for a stronger digital identity.</p>
+          <div class="tag-row">
+            <span class="tag">Ongoing</span>
+            <span class="tag">Education UI</span>
+            <span class="tag">Modern Layout</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="project-number">06</span>
+          <h3>Swiggy-style App Concept</h3>
+          <p>App-style interface project built to demonstrate product UI thinking, layout composition, user flow awareness, and practical frontend execution.</p>
+          <div class="tag-row">
+            <span class="tag">App UI</span>
+            <span class="tag">Concept Build</span>
+            <span class="tag">Frontend Thinking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Proof of Work</h2>
+        <p>
+          A portfolio does not need hundreds of uploads. A few strong samples, combined with real project experience and clean presentation, say far more.
+        </p>
+      </div>
+
+      <div class="proof-grid">
+  
+       <div class="feature-gallery">
+  
+  <img src="assets/divucloset.jpg" alt="DivuCloset Project">
+
+  <div class="feature-caption">
+    <h3>DivuCloset Project</h3>
+    <p>
+      An ecommerce-style website focused on modern UI, product presentation, and user experience.
+    </p>
+
+    <br>
+
+    <a href="https://divucloset.vercel.app/" target="_blank" class="btn primary">
+      Visit Live Website
+    </a>
+
+  </div>
+
+</div>
+
+        <div class="stacked-samples reveal">
+          <div class="sample-card">
+            <img src="assets/sample-web-ui.jpg" alt="Website UI showcase">
+            <div class="sample-overlay">
+              <h4>Website & Interface Design</h4>
+              <p>Layouts, call-to-action structure, education-style interfaces, and business-focused web presentation.</p>
+            </div>
+          </div>
+          <div class="sample-card">
+            <img src="assets/sample-posters.jpg" alt="Poster and branding showcase">
+            <div class="sample-overlay">
+              <h4>Poster Systems & Visual Branding</h4>
+              <p>Campaign posters, event design systems, devotional/event branding, and high-volume creative production.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Skills & Tools</h2>
+        <p>
+          My working stack covers development, deployment, database setup, visual tools, and client-facing digital delivery.
+        </p>
+      </div>
+      <div class="grid-4">
+        <div class="card reveal"><h3>Frontend</h3><p>HTML, CSS, Tailwind, responsive layouts, visual hierarchy, motion, and polished UI structure.</p></div>
+        <div class="card reveal"><h3>Backend & Data</h3><p>Node.js, Supabase, SQL, database setup, connected workflows, and practical feature implementation.</p></div>
+        <div class="card reveal"><h3>CMS & Builders</h3><p>WordPress, Wix, flexible site delivery, and business-friendly content management solutions.</p></div>
+        <div class="card reveal"><h3>Deployment</h3><p>Netlify, Vercel, hosting, domains, subdomains, DNS records, cPanel, and launch workflows.</p></div>
+        <div class="card reveal"><h3>Business Setup</h3><p>Google Workspace mails, payment integration, forms, mail routing, and real-world website setup needs.</p></div>
+        <div class="card reveal"><h3>Design Tools</h3><p>Photoshop, After Effects, Canva, certificates, logos, posters, menu design, and creative asset production.</p></div>
+        <div class="card reveal"><h3>Media Work</h3><p>Video editing, image editing, photoshoot coordination, short-form visuals, and content presentation.</p></div>
+        <div class="card reveal"><h3>Teaching & Growth</h3><p>Teaching students, digital knowledge sharing, and ongoing learning in cybersecurity and tech systems.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <h2>Let’s Build Something Better</h2>
+        <p>
+          If you need a modern website, a stronger digital presence, creative visual support, deployment help, or a complete end-to-end solution, let’s talk.
+        </p>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:pahalsharma78tues@.com">Email Me</a>
+          <a class="btn ghost" href="https://wa.me/918081766280" target="_blank" rel="noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Pahal Sharma — Built with design, code, and intent.
+  </footer>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    const counters = document.querySelectorAll('[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.target);
+        let value = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+
+        const animate = () => {
+          value += step;
+          if (value >= target) value = target;
+          el.textContent = value + (target === 100 ? '%' : '+');
+          if (value < target) requestAnimationFrame(animate);
+        };
+
+        animate();
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.55 });
+    counters.forEach(c => counterObserver.observe(c));
+  </script>
+</body>
+</html>
